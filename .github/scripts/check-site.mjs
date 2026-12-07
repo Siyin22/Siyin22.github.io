@@ -31,6 +31,8 @@ const homeArticles = homePages.join('\n');
 
 const publicDir = resolve('public') + sep;
 for (const route of counters.paths.filter(path => path !== 'TOTAL')) {
+  assert(route.endsWith('/'),
+    `文章链接 ${route} 缺少末尾的 /。请在对应文章头部的 permalink 末尾补上 /，然后重新生成网站。`);
   const filename = resolve('public', decodeURIComponent(route).replace(/^\/+/, ''), 'index.html');
   assert(filename.startsWith(publicDir), 'Article paths must stay inside public');
   const html = read(filename);
